@@ -10,7 +10,7 @@ Se distribuye como parche **XDELTA** para crear una ROM `.3ds` ya traducida. Nec
 
 ## Estado
 
-Versión **1.0**: guion completo, interfaz, tablas de datos y rótulos gráficos.
+Versión **1.1**: guion completo, interfaz, tablas de datos y rótulos gráficos.
 
 | Parte | Alcance |
 |---|---|
@@ -29,6 +29,7 @@ Se conservan los nombres de demonio y de hechizo de la saga (Jack Frost, Agi, Bu
 - Traducción por lotes con biblia y glosario comunes, revisión independiente de cada lote y pasada final de unificación entre diálogo y menús.
 - **Prueba jugable en Azahar** (unas 2,5 horas en tres rondas, desde partida nueva y desde partidas guardadas): avisos, título, dificultad, teclado de nombres, prólogo, la víspera completa (Shibuya, Omotesando, Harajuku, Shinjuku, Aoyama, Ebisu), tutoriales del COMP y del correo, primer combate entero (misión, estado, habilidades, resultados, subida de nivel, Descifrado de habilidades), opciones y **guardado y carga** desde el menú. Sin cuelgues.
 - Los dos parches se han reaplicado sobre la ROM original con resultado idéntico a la ROM comprobada, y la ROM traducida arranca en Azahar sin mods. La CIA hecha a partir de ella se instala y arranca en Azahar.
+- **Versión 1.1:** corrige un cuelgue en consola («An exception occurred», Arm11, *data abort*) en momentos aleatorios de los combates. La rutina del juego que convierte los rótulos podía leer más allá del final de un texto y dañar la memoria; es un defecto del juego original. La corrección se ha comprobado ejecutando esa rutina en un emulador de CPU con todos los textos del ejecutable y arrancando la ROM en Azahar (título, carga de partida, mapa y menús). **No se ha repetido un combate con la 1.1 ni se ha probado en consola**, que es donde se daba el fallo: si te sigue ocurriendo, abre una incidencia con la foto del error.
 - **Pendiente:** no se han jugado la fusión, el compendio, la subasta ni los días 1 a 8 (su texto está traducido, validado y revisado, pero no visto en pantalla); falta una partida completa hasta los finales. **No se ha probado en una consola real.**
 - Siguen en inglés algunos rótulos gráficos menores, de letras grandes giradas o decorativas: «SELECTED» y «Unknown» en la fusión, «Placed/Free» al colocar equipos, «ST+1» al subir estadísticas, «MENU», el fondo «DEVIL AUCTION» y los créditos.
 - Por falta de espacio en sus ventanas, algunos nombres de habilidad van abreviados (por ejemplo «Pot. Fuego», «Danza Fuego», «Abs. Hielo»), igual en los menús que en el diálogo.
@@ -38,13 +39,13 @@ La traducción y la revisión se han hecho con asistencia de modelos de IA; no s
 
 ## Descarga
 
-En **[Releases](../../releases)** (versión 1.0):
+En **[Releases](../../releases)** (versión 1.1):
 
 | Fichero | Para qué | SHA-256 |
 |---|---|---|
-| `dso-es-v1.0.xdelta` | **Opción A (recomendada):** parche de la ROM completa | `c6bf3dda187d802d2e70b3678eaa0b2305c2a15e39ffe1b509a844c4f42599e8` |
-| `dso-es-v1.0-romfs.xdelta` | Opción B: parche solo de los datos del juego | `0076f39923ddf963e58fdcddc7718c8e3c3b6d4e337f9b7ccb4f7dc2f1d8bf8d` |
-| `dso-es-v1.0-ejecutable.zip` | Opción B: parche del ejecutable para Luma (consola) y Azahar | `482602c9260cd722a2edb42097dd9d588bfbc4429b729c3786d950510dcce5be` |
+| `dso-es-v1.1.xdelta` | **Opción A (recomendada):** parche de la ROM completa | `6e70ee70b20d18a4db980cb40ec47e9e075fef609c4a60dca424e2cf847403d3` |
+| `dso-es-v1.1-romfs.xdelta` | Opción B: parche solo de los datos del juego | `24f29e5dfb4b667cf0af4fc4a76d4209528384da15ede2d656520d59dd80577c` |
+| `dso-es-v1.1-ejecutable.zip` | Opción B: parche del ejecutable para Luma (consola) y Azahar | `6555b42f496d350dbd7a480be502c0ca1fae857350de6bbd46a20d31abc94663` |
 
 La opción A lo hace todo en un paso. La opción B separa los datos del juego y el ejecutable, y solo lleva nuestros cambios; necesita **las dos piezas**: sin la carpeta del ejecutable, el diálogo sale en castellano pero los menús, habilidades y correos salen en inglés y las letras con tilde quedan mal espaciadas.
 
@@ -66,20 +67,25 @@ Comprueba primero el MD5 de tu ROM (`md5sum`, `md5` o `CertUtil -hashfile … MD
 
 ### A. Parche completo (recomendado)
 
-1. Aplica `dso-es-v1.0.xdelta` con [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) o con
-   `xdelta3 -d -s "ROM original.3ds" dso-es-v1.0.xdelta "ROM traducida.3ds"`.
-2. La ROM traducida debe tener MD5 `ab4cfd07b08a9de541408e1f1cc66af3`.
+1. Aplica `dso-es-v1.1.xdelta` con [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) o con
+   `xdelta3 -d -s "ROM original.3ds" dso-es-v1.1.xdelta "ROM traducida.3ds"`.
+2. La ROM traducida debe tener MD5 `025a5a123866226611815e82a7041ce2`.
 3. **Emulador (Azahar):** ábrela tal cual. **Consola:** cárgala como cualquier `.3ds` o conviértela en CIA (por ejemplo, con GodMode9: *Build CIA from file*) e instálala con FBI.
 
 ### B. Datos + ejecutable por separado
 
-1. Aplica `dso-es-v1.0-romfs.xdelta` a la ROM original igual que en A. El resultado debe tener MD5 `d04fee7f4c93f0e334e60e2eedf93dcb`.
-2. Extrae `dso-es-v1.0-ejecutable.zip`:
+1. Aplica `dso-es-v1.1-romfs.xdelta` a la ROM original igual que en A. El resultado debe tener MD5 `d04fee7f4c93f0e334e60e2eedf93dcb`.
+2. Extrae `dso-es-v1.1-ejecutable.zip`:
    - **Consola (Luma3DS):** copia la carpeta `luma` a la raíz de la SD (debe quedar `luma/titles/0004000000038800/code.ips` y `exheader.bin`), enciende con **SELECT** pulsado, activa **Enable game patching** y guarda.
    - **Azahar:** clic derecho en el juego → **Open Mods Location** y copia ahí el contenido de `azahar/load/mods/0004000000038800/` (la carpeta `exefs` y `exheader.bin`).
 3. Arranca el juego con la ROM del paso 1.
 
 ## Cambios
+
+### v1.1 — 2026-12-21
+
+- Corregido un cuelgue en consola (error Arm11, *data abort*) en momentos aleatorios de los combates: el conversor de rótulos del juego ya no lee más allá del final del texto.
+- Solo cambia el ejecutable (24 bytes). Las partidas guardadas con la 1.0 siguen valiendo. Si usas la opción B, basta con sustituir la carpeta del ejecutable: el parche de datos da la misma ROM que en la 1.0.
 
 ### v1.0 — 2026-11-03
 
